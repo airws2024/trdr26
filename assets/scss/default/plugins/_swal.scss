@@ -1,0 +1,265 @@
+.swal2-container, body {
+  & #modalApplyCheck_header .modal-dialog,
+  & #modalApplyCheck_wallet .modal-dialog,
+  & #modalApplyRobotCheck .modal-dialog,
+  & #modalApplyCheck .modal-dialog {
+    width: 800px;
+  }
+
+  & .swal2-modal,
+  & #modalApplyCheck_header .modal-content,
+  & #modalApplyCheck_wallet .modal-content,
+  & #modalApplyRobotCheck .modal-content,
+  & #modalApplyCheck .modal-content {
+    width: 478px;
+    padding: 3.75rem .9375rem;
+    border-radius: 6px;
+    -webkit-box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .175);
+
+    & .modal-header,
+    & .modal-footer {
+      display: none !important;
+    }
+
+    & .modal-body {
+      padding: 0;
+    }
+
+    & .swal2-icon {
+      width: 80px;
+      height: 80px;
+      border-width: 4px;
+      border-style: solid;
+      border-radius: 50%;
+      padding: 0;
+      position: relative;
+      box-sizing: content-box;
+      margin: 0 auto 20px;
+      border-color: #00acac;
+
+      &.swal2-question {
+        color: #00acac;
+      }
+
+      &.swal2-success,
+      &.swal2-success .swal2-success-ring {
+        border-color: rgba(0, 172, 172, .2)
+      }
+
+      &.swal2-success .swal2-success-line-long,
+      &.swal2-success .swal2-success-line-tip {
+        background-color: #00acac
+      }
+
+      &.swal2-info {
+        border-color: #49b6d6;
+
+        &:before,
+        &:after {
+          background-color: #49b6d6
+        }
+      }
+
+      &.swal2-warning {
+        border-color: $warning;
+
+        & .swal2-warning-body,
+        & .swal2-warning-dot {
+          background-color: $warning;
+        }
+      }
+
+      &.swal2-error {
+        border-color: #ff5b57;
+
+        & .swal2-error-line {
+          background-color: #ff5b57;
+        }
+      }
+    }
+
+    & .swal2-title {
+      padding: 0 .9375rem 0;
+      margin: 0;
+      color: #20252a;
+      font-size: 1.875rem;
+      font-weight: 600;
+      line-height: 1.2
+    }
+
+    & .swal2-text,
+    & .swal2-html-container {
+      color: #6c757d;
+      font-size: .875rem;
+      display: block;
+      max-width: 100%;
+      text-align: center;
+      padding: 0 0 .9375rem;
+      font-weight: 600
+    }
+
+    & .swal2-html-container {
+      margin: 0;
+    }
+
+    & .swal2-actions {
+      margin-top: 13px;
+      padding: 0 .9375rem;
+      display: -webkit-box;
+      display: -ms-flexbox;
+      display: flex;
+      -webkit-box-pack: center;
+      -ms-flex-pack: center;
+      justify-content: center;
+
+      & .swal2-button-container {
+        margin: 0 .23438rem
+      }
+    }
+
+    & .btn {
+      min-width: 100px;
+      padding: .5rem 1rem;
+      font-size: .875rem;
+      margin: 0 0.23438rem;
+      max-width: 175px;
+    }
+
+    & .btn-primary,
+    & .btn-primary.swal2-styled {
+      color: #ffffff;
+      background-color: #348fe2;
+      border-color: #348fe2;
+      -webkit-box-shadow: 0;
+      box-shadow: 0;
+
+      &:hover, &:focus {
+        color: #ffffff;
+        background-color: #2c7ac0;
+        border-color: #2c7ac0;
+        box-shadow: 0 0 0 0 rgba(51, 140, 221, .5);
+      }
+
+      &:active {
+        color: #000;
+        background-color: #5da5e8;
+        border-color: #489ae5;
+        box-shadow: 0 0 0 0 rgba(51, 140, 221, .5);
+      }
+
+      &:disabled {
+        color: #000;
+        background-color: #348fe2;
+        border-color: #348fe2
+      }
+    }
+
+    & .btn-success {
+      color: #009292;
+      background-color: #00acac;
+      border-color: #00acac;
+      -webkit-box-shadow: 0;
+      box-shadow: 0;
+
+      &:hover {
+        color: #009292;
+        background-color: #009292;
+        border-color: #009292
+      }
+
+      &:focus {
+        color: #009292;
+        background-color: #009292;
+        border-color: #009292;
+        box-shadow: 0 0 0 0 rgba(0, 168, 168, .5);
+      }
+
+      &:active {
+        color: #000;
+        background-color: #33bdbd;
+        border-color: #1ab4b4;
+        box-shadow: 0 0 0 0 rgba(0, 168, 168, .5)
+      }
+
+      &:disabled {
+        color: #000;
+        background-color: #00acac;
+        border-color: #00acac
+      }
+    }
+
+    & .btn-info {
+      color: #ffffff;
+      background-color: #49b6d6;
+      border-color: #49b6d6;
+      -webkit-box-shadow: 0;
+      box-shadow: 0;
+
+      &:hover {
+        color: #ffffff;
+        background-color: #3e9bb6;
+        border-color: #3e9bb6
+      }
+
+      &:focus {
+        color: #ffffff;
+        background-color: #3e9bb6;
+        border-color: #3e9bb6;
+        box-shadow: 0 0 0 0 rgba(71, 178, 209, .5)
+      }
+
+      &:active {
+        color: #000;
+        background-color: #6dc5de;
+        border-color: #5bbdda;
+        box-shadow: 0 0 0 0 rgba(71, 178, 209, .5)
+      }
+
+      &:disabled {
+        color: #000;
+        background-color: #49b6d6;
+        border-color: #49b6d6
+      }
+    }
+
+    & .btn-warning {
+      @include button-variant($orange, $orange, shade-color($orange, 15%), shade-color($orange, 15%), shade-color($orange, 15%), shade-color($orange, 15%));
+    }
+
+    & .btn-danger {
+      @include button-variant($red, $red, shade-color($red, 15%), shade-color($red, 15%), shade-color($red, 15%), shade-color($red, 15%));
+    }
+
+    & .btn-default {
+      @include button-variant($gray-200, $gray-200, shade-color($gray-200, 10%), shade-color($gray-200, 10%), shade-color($gray-200, 10%), shade-color($gray-200, 10%));
+
+      color: $gray-900;
+
+      &:hover,
+      &:focus {
+        color: $gray-900;
+      }
+    }
+
+    & .btn-success,
+    & .btn-primary,
+    & .btn-info,
+    & .btn-warning,
+    & .btn-danger {
+      color: $white;
+
+      &:hover,
+      &:focus {
+        color: $white;
+      }
+    }
+  }
+
+  & #modalApplyCheck_header .modal-content,
+  & #modalApplyCheck_wallet .modal-content,
+  & #modalApplyRobotCheck .modal-content,
+  & #modalApplyCheck .modal-content {
+    width: 800px;
+  }
+}

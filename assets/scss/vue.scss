@@ -1,0 +1,1164 @@
+@import 'default/styles';
+@import 'fontawesome/scss/fontawesome';
+@import 'fontawesome/scss/solid';
+@import 'fontawesome/scss/brands';
+@import 'vue-good-table/dist/vue-good-table.css';
+
+/* Vue Slider Component */
+.vue-slider {
+  & .vue-slider-process {
+    background: $component-active-bg;
+  }
+  & .vue-slider-dot-tooltip {
+    & .vue-slider-dot-tooltip-inner {
+      background: $gray-800;
+      border-color: $gray-800;
+      font-size: $font-size-base;
+      font-weight: $font-weight-bold;
+    }
+  }
+  & .vue-slider-dot-handle-focus {
+    border-color: $component-active-bg;
+  }
+  & .vue-slider-dot-handle {
+    border-color: $component-active-bg;
+  }
+  & .vue-slider-rail {
+    background: $gray-300;
+  }
+}
+
+/* Vue Select */
+.v-select {
+  body & {
+    & .vs__dropdown-toggle {
+      border: 1px solid $input-border-color;
+      padding: 0;
+
+      &:after {
+        display: none;
+      }
+    }
+
+    & .vs__actions {
+      padding: 0 rem(12px);
+      opacity: 0.75;
+
+      &:after {
+        content: '\f078';
+
+        @include fontawesome();
+      }
+
+      & .vs__clear {
+        opacity: .75;
+
+        @if $enable-rtl {
+          margin-left: rem(15px);
+        } @else {
+          margin-right: rem(15px);
+        }
+
+        &:after {
+          content: '\f00d';
+
+          @include fontawesome();
+        }
+      }
+
+      & .vs__open-indicator,
+      & .vs__clear svg {
+        display: none;
+      }
+    }
+
+    & .vs__selected-options {
+      margin: 0 rem(5px);
+
+      & .vs__selected {
+        margin: 0;
+        min-height: rem(32px);
+      }
+    }
+
+    & .vs__search {
+      height: rem(32px);
+      margin: 0;
+      padding: rem(5px);
+      border: none;
+    }
+
+    &.h-45px .vs__search {
+      height: rem(45px);
+    }
+
+    & .vs__dropdown-menu {
+      padding: 0;
+      border: none;
+
+      @include box-shadow($box-shadow);
+
+      & .vs__dropdown-option {
+        padding: rem(8px) $dropdown-item-padding-x;
+        font-weight: $font-weight-bold;
+
+        &.vs__dropdown-option--selected {
+          background: $component-active-bg;
+          color: $component-active-color;
+        }
+
+        &.vs__dropdown-option--highlight {
+          color: $gray-900;
+          background: $gray-200;
+        }
+      }
+    }
+
+    &.has-error .vs__dropdown-toggle {
+      background-color: $red-200;
+    }
+  }
+}
+
+/* Vue Notification */
+.vue-notification-group {
+  & .notification {
+    &.custom {
+      margin: rem(10px);
+      margin-bottom: 0;
+      align-items: center;
+      justify-content: center;
+      background: tint-color($green-100, 75%);
+      border: 1px solid $green-200;
+      box-sizing: border-box;
+
+      @include border-radius($border-radius);
+      @include display-flex();
+
+      & > div {
+        box-sizing: border-box;
+      }
+
+      & .custom-icon {
+        color: $green-500;
+        font-size: rem(32px);
+        padding: 0 $spacer * 1.5;
+
+        & + .custom-content {
+          @if $enable-rtl {
+            padding-right: 0;
+          } @else {
+            padding-left: 0;
+          }
+        }
+      }
+
+      & .custom-close {
+        padding: 0 $spacer;
+        font-size: 16px;
+        opacity: 0.2;
+        cursor: pointer;
+
+        &:hover {
+          opacity: 0.8;
+        }
+      }
+
+      & .custom-content {
+        padding: $spacer / 2 $spacer;
+        font-size: rem(13px);
+
+        @include flex(1);
+
+        & .custom-title {
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          font-size: 10px;
+          font-weight: $font-weight-bold;
+          color: $green;
+        }
+      }
+    }
+  }
+
+  & .n-light {
+    margin: rem(10px);
+    margin-bottom: 0;
+    font-size: 13px;
+    padding: $spacer / 2 $spacer;
+    color: $gray-800;
+    background: tint-color($blue-100, 50%);
+    border: 1px solid $blue-200;
+
+    @include border-radius($border-radius);
+
+    & .notification-title {
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-size: $font-size-sm;
+      margin-bottom: $spacer / 2;
+      font-weight: $font-weight-bold;
+      color: $blue;
+    }
+  }
+
+  & .vue-notification {
+    margin: 0 rem(10px) rem(10px);
+
+    &.notification {
+      margin: 0 rem(10px) rem(10px);
+    }
+
+    &.error {
+      height: auto;
+    }
+
+    &.success {
+      background: $primary;
+      border-left-color: #008a8a;
+    }
+
+    &.error {
+      background: #ff5b57;
+      border-left-color: #cc4946;
+    }
+
+    &.warn {
+      background: #f59c1a;
+      border-left-color: #c47d15;
+    }
+  }
+}
+
+/* Vue Good Table */
+.vgt-wrap {
+  & .vgt-inner-wrap {
+    @include box-shadow(none);
+
+    & .vgt-global-search {
+      padding: $spacer / 1.25 $spacer;
+      background: $white;
+      border: none;
+
+      & .vgt-global-search__input {
+        padding: 0;
+        float: none !important;
+
+        @include flex(1);
+        @include display-flex();
+
+        & form {
+          display: block;
+          width: 100%;
+
+          @include display-flex();
+        }
+
+        & button {
+          background: $gray-200;
+          margin: 0;
+          padding: 0 $spacer / 1.5;
+          border: 1px solid $input-border-color;
+
+          @include display-flex();
+          @include flex-align(center);
+          @if $enable-rtl {
+            border-left: none;
+
+            @include border-top-left-radius($border-radius);
+            @include border-bottom-left-radius($border-radius);
+          } @else {
+            border-right: none;
+
+            @include border-top-left-radius($border-radius);
+            @include border-bottom-left-radius($border-radius);
+          }
+
+          & .input__icon {
+            position: relative;
+            width: rem(16px);
+            height: rem(16px);
+            line-height: 1;
+
+            & .magnifying-glass {
+              margin: 0;
+              border: none;
+              font-size: rem(16px);
+              width: rem(16px);
+              height: rem(16px);
+              line-height: 1;
+              height: auto;
+
+              @include fontawesome();
+
+              &:before {
+                content: '\f002';
+                right: 0;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                position: relative;
+                border: none;
+                background: none;
+
+                @include transform(none);
+              }
+            }
+          }
+        }
+
+        & .vgt-input {
+          width: 100%;
+          height: rem(36px);
+          font-weight: $input-font-weight;
+          border-color: $input-border-color;
+          color: $gray-900;
+
+          @include flex(1);
+          @include placeholder($gray-900);
+          @include transition(all .2s);
+
+          @if $enable-rtl {
+            @include border-top-left-radius(0);
+            @include border-bottom-left-radius(0);
+          } @else {
+            @include border-top-left-radius(0);
+            @include border-bottom-left-radius(0);
+          }
+
+          &:focus {
+            border-color: $input-focus-border-color;
+
+            @include box-shadow($input-focus-box-shadow);
+          }
+        }
+      }
+
+      & .vgt-global-search__actions {
+        margin: 0;
+      }
+    }
+
+    & .vgt-selection-info-row {
+      margin-bottom: 0;
+
+      @include border-radius(0);
+    }
+
+    & .vgt-table {
+      font-size: $font-size-base;
+      border: none;
+
+      & thead,
+      & tbody {
+        & th,
+        & td {
+          border-color: $table-border-color;
+
+          &:first-child {
+            @if $enable-rtl {
+              border-right: none;
+            } @else {
+              border-left: none;
+            }
+          }
+
+          &:last-child {
+            @if $enable-rtl {
+              border-left: none;
+            } @else {
+              border-right: none;
+            }
+          }
+        }
+
+        & th {
+          background: $light;
+
+          &.sortable {
+            & button {
+              &:before {
+                border: 4px solid transparent;
+                border-top: 4px solid $gray-500;
+                margin-top: 1px;
+              }
+
+              &:after {
+                border: 4px solid transparent;
+                border-bottom: 4px solid $gray-500;
+                margin-top: -9px;
+              }
+            }
+
+            &.sorting-asc {
+              & button {
+                &:after {
+                  border-bottom-color: $blue;
+                }
+              }
+            }
+
+            &.sorting-desc {
+              & button {
+                &:before {
+                  border-top-color: $blue;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      & tbody {
+        & th {
+          background: none;
+        }
+      }
+    }
+
+    & .vgt-wrap__footer {
+      border: none;
+      background: none;
+      padding: $spacer / 1.5 $spacer;
+      float: none !important;
+
+      & .footer__row-count {
+        @include flex(1);
+        @include display-flex();
+
+        & form {
+          @include display-flex();
+          @include flex-align(center);
+
+          & .footer__row-count__label {
+            font-size: $font-size-base;
+            white-space: nowrap;
+            font-weight: $font-weight-bold;
+            color: $gray-600;
+          }
+
+          & .footer__row-count__select {
+            display: block;
+            width: 100%;
+            padding: $form-select-padding-y $form-select-indicator-padding $form-select-padding-y $form-select-padding-x;
+            font-family: $form-select-font-family;
+            @include font-size($form-select-font-size);
+            font-weight: $form-select-font-weight;
+            line-height: $form-select-line-height;
+            color: $form-select-color;
+            background-color: $form-select-bg;
+            background-image: escape-svg($form-select-indicator);
+            background-repeat: no-repeat;
+            background-position: $form-select-bg-position;
+            background-size: $form-select-bg-size;
+            border: $form-select-border-width solid $form-select-border-color;
+            @include border-radius($border-radius);
+            appearance: none;
+
+            &:focus {
+              border-color: $input-focus-border-color;
+
+              @include box-shadow($input-focus-box-shadow);
+            }
+          }
+        }
+
+        &:after {
+          display: none;
+        }
+      }
+
+      & .footer__navigation {
+        float: none !important;
+
+        @include flex(1);
+        @include display-flex();
+        @include flex-justify-content(flex-end);
+        @include flex-align(center);
+
+        & .footer__navigation__page-info {
+          font-size: $font-size-base;
+          font-weight: $font-weight-bold;
+          color: $gray-600;
+        }
+
+        & .footer__navigation__page-btn {
+          border: 1px solid transparent;
+          display: inline-block;
+          font-family: $btn-font-family;
+          font-weight: $btn-font-weight;
+          line-height: $btn-line-height;
+          color: $body-color;
+          min-width: rem(90px);
+
+          @include button-variant(
+                          $white, // background
+                          $gray-400, // border
+                          $gray-900, // color
+                          $gray-200, // hover-bg
+                          $gray-500, // hover-border
+                          $gray-900, // hover-color
+                          $gray-200, // active-bg
+                          $gray-500, // active-border
+                          $gray-900, // active-color
+                          tint-color($gray-200, 25%), // disabled-bg
+                          tint-color($gray-500, 25%), // disabled-border
+                          $gray-900 // disabled-color
+          );
+          @include button-size($btn-padding-y, $btn-padding-x, $btn-font-size, $btn-border-radius);
+          @include transition($btn-transition);
+          @include display-flex();
+          @include flex-align(center);
+          @include flex-justify-content(center);
+
+          &:first-of-type {
+            @if $enable-rtl {
+              margin-left: rem(10px);
+            } @else {
+              margin-right: rem(10px);
+            }
+          }
+
+          & span {
+            font-size: $font-size-base;
+
+            &.chevron {
+              width: auto;
+              height: auto;
+              font-size: rem(14px);
+              margin-top: rem(-1px);
+              margin-bottom: rem(-1px);
+
+              @include fontawesome();
+
+              &:after {
+                display: none;
+              }
+
+              &.left {
+                @if $enable-rtl {
+                  margin-left: rem(6px);
+
+                  &:before {
+                    content: '\f0da';
+                  }
+                } @else {
+                  margin-right: rem(6px);
+
+                  &:before {
+                    content: '\f0d9';
+                  }
+                }
+              }
+
+              &.right {
+                @if $enable-rtl {
+                  margin-right: rem(6px);
+
+                  &:before {
+                    content: '\f0d9';
+                  }
+                } @else {
+                  margin-left: rem(6px);
+
+                  &:before {
+                    content: '\f0da';
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+body {
+  .vue-numeric-input {
+    height: auto;
+    width: auto !important;
+  }
+}
+
+img {
+  max-width: 100%;
+}
+
+.vdp-datepicker__calendar {
+  color: #000000;
+}
+
+.btn-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+}
+
+.btn-group-left {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: 4px !important;
+  border-bottom-right-radius: 4px !important;
+  display: flex;
+  align-items: center;
+  flex: none;
+  justify-content: center;
+}
+
+.form-control-right {
+  border-bottom-right-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+#modalApplyCheck_header p,
+#modalApplyCheck_wallet p,
+#modalApplyRobotCheck p,
+#modalApplyCheck p{
+  margin-top: 15px;
+}
+
+.vue-tree-node {
+  width: 100px;
+  height: 23px;
+  padding: 0 24px 0 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  border-radius: 18px;
+  border: 1px solid #969a9d;
+  background-color: #ffff;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 22px;
+}
+
+.vue-tree-node span {
+  max-width: 100%;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vue-tree-node:after {
+  content: "\f068";
+  position: absolute;
+  right: -1px;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #969a9d;
+  border-radius: 18px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-family: Font Awesome\ 5 Free, Font Awesome\ 5 Pro, FontAwesome !important;
+  font-weight: 900;
+  font-style: normal;
+  -webkit-font-feature-settings: normal;
+  font-feature-settings: normal;
+  font-variant: normal;
+  text-rendering: auto;
+}
+
+.vue-tree-node.bg-gray-200:after {
+  background-color: #e9ecef !important;
+}
+
+.vue-tree-node.is-collapsed:after {
+  content: "\f067";
+}
+
+.vue-tree-wrap {
+  width: 100%;
+  height: 600px;
+  cursor: move; /* fallback if grab cursor is unsupported */
+  cursor: grab;
+  cursor: -moz-grab;
+  cursor: -webkit-grab;
+}
+
+.tree-container.vue-tree-wrap .link {
+  stroke-width: 1px !important;
+  stroke: #2d353c !important;
+  stroke-dasharray: 6, 3;
+}
+
+.login-lang-item {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  font-size: 20px;
+  color: #fff;
+}
+.flex-none {
+  flex: none !important;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.w-1 {
+  width: 16px;
+}
+
+.h-1 {
+  height: 16px;
+}
+
+.form-qr {
+  margin-left: -0.9375rem;
+  margin-right: -0.9375rem;
+  margin-bottom: -0.9375rem;
+  margin-top: 0.9375rem;
+  padding: 0.9375rem;
+  background-color: #dee2e6;
+}
+
+.qr {
+  width: 145px;
+  height: 145px;
+  margin: 0 auto;
+  border: 1px solid #dee2e6;
+  background-color: #ffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-item--button {
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.menu-profile-image .bd-placeholder-img,
+.table .bd-placeholder-img{
+  width: rem(34px);
+  height: rem(34px);
+  margin-top: rem(-5px);
+  margin-bottom: rem(-5px);
+  flex: none;
+
+  @if $enable-rtl {
+    margin-left: rem(10px);
+  } @else {
+    margin-right: rem(10px);
+  }
+  @include border-radius($border-radius-lg * 5);
+  @include border-radius($border-radius-lg * 5);
+  @include media-breakpoint-down(md) {
+    @if $enable-rtl {
+      margin-left: rem(5px);
+    } @else {
+      margin-right: rem(5px);
+    }
+  }
+}
+
+.app-sidebar .menu-inner {
+  padding: 7px 20px;
+}
+
+.referral-item {
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.app-sidebar-minified .btn {
+  display: none;
+}
+
+.file-select input[type="file"] {
+  display: none;
+}
+
+.loaded {
+  position: relative;
+}
+
+.loaded:after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255,255,255,.7);
+}
+
+.loaded .spinner-border {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  margin-left: -21px;
+  margin-top: -21px;
+}
+
+.mt--10px {
+  margin-top: -10px;
+}
+
+.has-hover {
+  cursor: pointer;
+  -webkit-transition: all .2s linear;
+  transition: all .2s linear;
+
+  &:hover {
+    -webkit-box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 15%);
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 15%);
+  }
+}
+
+
+.embed-responsive {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden
+}
+
+.embed-responsive:before {
+  display: block;
+  content: ""
+}
+
+.embed-responsive .embed-responsive-item,.embed-responsive embed,.embed-responsive iframe,.embed-responsive object,.embed-responsive video {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0
+}
+
+.embed-responsive-21by9:before {
+  padding-top: 42.857143%
+}
+
+.embed-responsive-16by9:before {
+  padding-top: 56.25%
+}
+
+.embed-responsive-4by3:before {
+  padding-top: 75%
+}
+
+.embed-responsive-1by1:before {
+  padding-top: 100%
+}
+
+.card {
+  .card-img-wrap {
+    width: 100%;
+    padding-bottom: 60%;
+    position: relative;
+    overflow: hidden;
+
+    .card-img {
+      position: absolute;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      transition: .3s ease transform;
+      backface-visibility: hidden;
+    }
+  }
+
+  &:hover .card-img-wrap:not(.no-scale) .card-img {
+    transform: scale(1.2);
+  }
+}
+
+.b-overlay .bg-gray {
+  background-color: #dee2e6 !important;
+}
+
+body .VueCarousel-navigation-button {
+  color: #fff !important;
+  font-size: 2em;
+  outline: none !important
+}
+
+body .VueCarousel-navigation-next {
+  transform: translateY(-50%) translateX(0) !important;
+}
+
+body .VueCarousel-navigation-prev {
+  transform: translateY(-50%) translateX(0) !important;
+}
+
+body .blueimp-gallery>.next,
+body .blueimp-gallery>.prev{
+  font-size: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  font-family: simple-line-icons;
+  speak: none;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  &:after {
+    font-size: 2rem;
+    content: "\e606";
+  }
+}
+.blueimp-gallery>.prev:after {
+  content: "\e605" !important;
+}
+@media (min-width: 768px) {
+
+  .panel--with-aside {
+    width: calc(100% - 330px);
+  }
+
+  .panel-aside {
+    width: 300px;
+    margin-left: auto;
+  }
+
+  .w-sm-240px {
+    width: 240px !important;
+  }
+
+  .navbar-item--lang .dropdown-menu {
+    min-width: 0;
+    right: 33px !important;
+    left: unset !important;
+  }
+
+  .w-sm-auto {
+    width: auto !important;
+  }
+  .w-sm-25 {
+    width: 25% !important;
+  }
+  .flex-sm-nowrap {
+    flex-wrap: nowrap !important;
+  }
+
+  .vgt-wrap .vgt-inner-wrap .vgt-wrap__footer {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .panel--with-aside {
+    width: 100%;
+  }
+
+  .panel-aside {
+    width: 100%;
+  }
+
+  .min-w-150px {
+    min-width: 150px;
+  }
+
+  .h-auto {
+    height: auto !important;
+  }
+  .vgt-wrap .vgt-inner-wrap .vgt-wrap__footer {
+    flex-direction: column;
+    display: flex;
+  }
+
+  .vgt-wrap .vgt-inner-wrap .vgt-wrap__footer .footer__navigation {
+    flex-wrap: wrap;
+  }
+
+  .vgt-wrap .vgt-inner-wrap .vgt-wrap__footer .footer__navigation .footer__navigation__page-info {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+    margin-top: 10px;
+  }
+
+  .vgt-wrap .vgt-inner-wrap .vgt-wrap__footer .footer__navigation .footer__navigation__page-btn:first-of-type {
+    margin-left: 0 !important;
+    width: calc(50% - 10px);
+  }
+
+  .navbar-item--button {
+    margin-right: auto !important;
+  }
+
+  .navbar-item--button .btn {
+    padding-left: 1.5em !important;
+    padding-right: 1.5em !important;
+  }
+
+  .setting-warning {
+    position: static !important;
+  }
+
+  .navbar-item--button .btn {
+    padding: 0 !important;
+    width: 100px;
+    height: 35px;
+  }
+
+  .navbar-item--button .btn {
+    padding: 0 !important;
+    width: 115px;
+    height: 35px;
+  }
+
+  .swal2-actions {
+    display: flex;
+    flex-wrap: nowrap !important;
+    flex-direction: column;
+    width: 100% !important;
+    padding: 0 20px !important;
+    margin-top: 10px !important;
+  }
+
+  .swal2-actions .btn {
+    height: 40px;
+    width: 100%;
+    margin: 15px 0 0 !important;
+  }
+
+  .swal2-popup {
+    max-width: 340px !important;
+  }
+
+  .swal2-title {
+    font-size: 1.5em !important;
+  }
+
+  .swal2-html-container {
+    font-size: 1em !important;
+  }
+
+  .panel .panel-heading {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /*.panel .panel-heading .panel-heading-btn {
+    margin-bottom: 8px;
+  }*/
+
+  .panel .panel-heading .btn {
+    margin: 2px;
+  }
+
+  .panel-heading__inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .panel-heading__inner .btn {
+    flex-grow: 1;
+  }
+
+  .vgt-wrap .btn-group {
+    flex-wrap: wrap;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .vgt-wrap .btn-group .btn {
+    border-radius: 0 !important;
+  }
+
+  .vgt-wrap .form-group {
+    width: 100%;
+  }
+  .referral-item {
+    margin: 4px 0;
+    display: inline-block;
+  }
+  .table-hover > tbody > tr:hover,
+  .table-hover > tbody > tr:hover > * {
+    --bs-table-accent-bg: transparent !important;
+    background: transparent !important;
+  }
+
+  .d-flex .page-header:not(a) {
+    margin-bottom: 0;
+  }
+
+  .app-header .navbar-nav .navbar-item {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .app-header .navbar-nav .navbar-item .navbar-link {
+    padding-left: 0;
+  }
+
+  .navbar-item--lang .dropdown-menu {
+    min-width: 0;
+    left: unset !important;
+    right: 0 !important;
+  }
+  .page-header {
+    line-height: 1.1;
+  }
+
+  .table-adaptive, .table-adaptive tbody, .table-adaptive thead, .table-adaptive tr, .table-adaptive td, .table-adaptive th {
+    display: block;
+  }
+
+  .table-adaptive thead {
+    display: none;
+  }
+
+  .table-adaptive td {
+    border: none;
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  .table-adaptive tr {
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 1rem;
+    padding-top: 0.5rem;
+  }
+
+  .table-adaptive {
+    margin-top: -1rem;
+  }
+
+  .w-100-mobile {
+    width: 100% !important;
+  }
+}

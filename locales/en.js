@@ -1,0 +1,1 @@
+export default {{"NAME":"Company","DESCRIPTION":"Company description","HEADER_TOP_UP":"Top up an account","HEADER_MENU_PROFILE":"Profile","HEADER_MENU_LOGOUT":"Logout"}}
